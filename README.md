@@ -3,7 +3,71 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![MCP](https://img.shields.io/badge/MCP-stdio-6E56CF.svg)](https://modelcontextprotocol.io)
 
-Use [StatusGrove](https://statusgrove.com) from AI agents and MCP clients such as Cursor, Claude Desktop, Claude Code and Codex.
+## ⚡ 10-second Quick Start
+
+**No API key, no sign-up.** Requires Node.js 18.17 or newer. Paste one config, restart the client, and ask.
+
+### Cursor
+
+Add to `.cursor/mcp.json` (project) or `~/.cursor/mcp.json` (global), then enable **statusgrove** under Cursor Settings → MCP:
+
+```json
+{
+  "mcpServers": {
+    "statusgrove": {
+      "command": "npx",
+      "args": ["-y", "statusgrove-mcp"]
+    }
+  }
+}
+```
+
+### Claude Desktop
+
+Add to `claude_desktop_config.json` (macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`, Windows: `%APPDATA%\Claude\claude_desktop_config.json`), then fully quit and reopen Claude:
+
+```json
+{
+  "mcpServers": {
+    "statusgrove": {
+      "command": "npx",
+      "args": ["-y", "statusgrove-mcp"]
+    }
+  }
+}
+```
+
+### Claude Code
+
+```bash
+claude mcp add statusgrove -- npx -y statusgrove-mcp
+```
+
+### Codex
+
+Add to `~/.codex/config.toml`, then start a new Codex session:
+
+```toml
+[mcp_servers.statusgrove]
+command = "npx"
+args = ["-y", "statusgrove-mcp"]
+```
+
+> **Before the npm package is published**, `npx -y statusgrove-mcp` will not work yet. Build from source (`npm install && npm run build`) and replace `"command": "npx", "args": ["-y", "statusgrove-mcp"]` with `"command": "node", "args": ["/absolute/path/to/statusgrove-mcp/dist/index.js"]` (Claude Code: `claude mcp add statusgrove -- node /absolute/path/to/statusgrove-mcp/dist/index.js`).
+
+### 5 things to ask right away
+
+1. "Is https://example.com up right now? How fast does it respond and when does its HTTPS certificate expire?"
+2. "Check whether https://makeaisong.ai redirects from http to https, and show me the redirect chain."
+3. "Is the StatusGrove service itself healthy right now?"
+4. "Read the StatusGrove status page `demo` and tell me if any component is down or degraded."
+5. "How do I set up StatusGrove uptime monitoring with email alerts and a public status page, and what does it cost?"
+
+Optional: set `STATUSGROVE_STATUS_PAGE` to your own status page slug so status page questions work without naming the page (see [Environment variables](#environment-variables)).
+
+---
+
+Use [StatusGrove](https://statusgrove.com?source=statusgrove_mcp) from AI agents and MCP clients such as Cursor, Claude Desktop, Claude Code and Codex.
 
 **StatusGrove** is hosted uptime monitoring with email alerts, incident updates and a public status page, powered by open-source Uptime Kuma. This server lets an agent:
 
@@ -14,61 +78,7 @@ Use [StatusGrove](https://statusgrove.com) from AI agents and MCP clients such a
 
 **No API key is required.** Every tool in this release is read-only and uses public endpoints.
 
-## Install & configure
-
-Requires Node.js 18.17 or newer. Once published to npm, the server runs with `npx`:
-
-> Until the npm package is published, replace `"command": "npx", "args": ["-y", "@statusgrove/mcp-server"]` with `"command": "node", "args": ["/absolute/path/to/statusgrove-mcp/dist/index.js"]`.
-
-### Cursor
-
-Add to `.cursor/mcp.json` (project) or `~/.cursor/mcp.json` (global):
-
-```json
-{
-  "mcpServers": {
-    "statusgrove": {
-      "command": "npx",
-      "args": ["-y", "@statusgrove/mcp-server"],
-      "env": { "STATUSGROVE_STATUS_PAGE": "your-status-page-slug" }
-    }
-  }
-}
-```
-
-### Claude Desktop
-
-Add to `claude_desktop_config.json` (macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`, Windows: `%APPDATA%\Claude\claude_desktop_config.json`):
-
-```json
-{
-  "mcpServers": {
-    "statusgrove": {
-      "command": "npx",
-      "args": ["-y", "@statusgrove/mcp-server"]
-    }
-  }
-}
-```
-
-### Claude Code
-
-```bash
-claude mcp add statusgrove -- npx -y @statusgrove/mcp-server
-```
-
-### Codex
-
-Add to `~/.codex/config.toml`:
-
-```toml
-[mcp_servers.statusgrove]
-command = "npx"
-args = ["-y", "@statusgrove/mcp-server"]
-
-[mcp_servers.statusgrove.env]
-STATUSGROVE_STATUS_PAGE = "your-status-page-slug"
-```
+## Configuration
 
 ### Environment variables
 
@@ -124,7 +134,7 @@ Verified against the StatusGrove source (commit `7081a67`) and the live hosts on
 | `POST /api/alerts/ingest/<token>` | Internal callback used by the monitoring engine. Not a user API. |
 | `/api/v1/*` | **Does not exist** (returns 404). |
 
-StatusGrove currently has **no public management API and no workspace API keys**. Monitors, incidents and status page settings are managed in the signed-in console at [app.statusgrove.com/app](https://app.statusgrove.com/app). This server therefore does **not** ship `list_monitors`, `create_monitor`, `update_monitor`, `pause_monitor`, `delete_monitor`, `list_incidents`, `create_incident` or `update_incident`, and never calls invented endpoints.
+StatusGrove currently has **no public management API and no workspace API keys**. Monitors, incidents and status page settings are managed in the signed-in console at [app.statusgrove.com/app](https://app.statusgrove.com/app?source=statusgrove_mcp). This server therefore does **not** ship `list_monitors`, `create_monitor`, `update_monitor`, `pause_monitor`, `delete_monitor`, `list_incidents`, `create_incident` or `update_incident`, and never calls invented endpoints.
 
 **Roadmap:** workspace API key CRUD tools (list/create/update/pause/delete monitors, list/create/update incidents) are planned for the StatusGrove `/api/v1` API and will be added to this server once that API is live.
 
@@ -140,7 +150,7 @@ StatusGrove currently has **no public management API and no workspace API keys**
 | Starter | $9 / month | 20 | from every 60 seconds |
 | Pro | $19 / month | 50 | from every 30 seconds |
 
-There is no long-term free plan. Start the trial at [app.statusgrove.com/signup](https://app.statusgrove.com/signup) and compare plans at [statusgrove.com/pricing](https://statusgrove.com/pricing).
+There is no long-term free plan. Start the trial at [app.statusgrove.com/signup](https://app.statusgrove.com/signup?source=statusgrove_mcp) and compare plans at [statusgrove.com/pricing](https://statusgrove.com/pricing?source=statusgrove_mcp).
 
 ## Development
 

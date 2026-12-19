@@ -75,6 +75,13 @@ const setupBody = body(setup);
 console.log("get_statusgrove_setup ->", JSON.stringify(setupBody?.statusgroveService));
 check(!setup.error && !setup.result?.isError && setupBody?.product === "StatusGrove", "get_statusgrove_setup ok");
 check(setupBody?.statusgroveService?.health?.httpStatus === 200, "setup reports live /api/health 200");
+{
+  const links = Object.values(setupBody?.links ?? {});
+  const steps = (setupBody?.howToGetStarted ?? []).join(" ");
+  check(links.length >= 10 && links.every((l) => new URL(l).searchParams.get("source") === "statusgrove_mcp"), "setup links all carry source=statusgrove_mcp");
+  check(steps.includes("source=statusgrove_mcp") && String(setupBody?.upgradeCta).includes("source=statusgrove_mcp"), "setup steps and upgrade CTA carry source=statusgrove_mcp");
+  console.log("setup links ->", JSON.stringify(setupBody?.links));
+}
 
 const svc = await rpc("tools/call", { name: "check_statusgrove_service", arguments: {} });
 console.log("check_statusgrove_service ->", svc.result?.content?.[0]?.text);
@@ -84,10 +91,12 @@ const page = await rpc("tools/call", { name: "get_public_status_page", arguments
 const pageBody = body(page);
 console.log("get_public_status_page(" + statusPage + ") ->", JSON.stringify({ isError: page.result?.isError, url: pageBody?.url, overall: pageBody?.overall, components: pageBody?.components?.length, incidents: pageBody?.incidents?.length, error: pageBody?.error }));
 if (process.env.SMOKE_EXPECT_PAGE_OK === "1") check(!page.result?.isError && pageBody?.components?.length > 0, "status page parsed with components");
+if (process.env.SMOKE_EXPECT_PAGE_OK === "1") check(String(pageBody?.url).includes("source=statusgrove_mcp"), "status page url carries source=statusgrove_mcp");
 
 const missing = await rpc("tools/call", { name: "get_public_status_page", arguments: { status_page: "definitely-not-a-real-slug-xyz" } });
 console.log("get_public_status_page(missing) ->", missing.result?.content?.[0]?.text);
 check(missing.result?.isError === true && body(missing)?.error === "STATUS_PAGE_NOT_FOUND", "missing status page -> STATUS_PAGE_NOT_FOUND");
+check(String(body(missing)?.url).includes("source=statusgrove_mcp"), "missing status page url carries source=statusgrove_mcp");
 
 const inc = await rpc("tools/call", { name: "list_public_incidents", arguments: { status_page: statusPage } });
 console.log("list_public_incidents(" + statusPage + ") ->", JSON.stringify({ isError: inc.result?.isError, count: body(inc)?.count, error: body(inc)?.error }));
@@ -95,6 +104,7 @@ console.log("list_public_incidents(" + statusPage + ") ->", JSON.stringify({ isE
 const up = await rpc("tools/call", { name: "check_endpoint_uptime", arguments: { url: "https://app.statusgrove.com/api/health" } });
 console.log("check_endpoint_uptime ->", up.result?.content?.[0]?.text);
 check(body(up)?.up === true && body(up)?.httpStatus === 200 && body(up)?.tls?.authorized === true, "check_endpoint_uptime live 200 + valid TLS");
+check(String(body(up)?.continuousMonitoring).includes("source=statusgrove_mcp"), "uptime referral CTA carries source=statusgrove_mcp");
 
 const redir = await rpc("tools/call", { name: "check_endpoint_uptime", arguments: { url: "http://statusgrove.com/", check_tls: false } });
 const rb = body(redir);

@@ -14,7 +14,7 @@ async function main(): Promise<void> {
       [
         "statusgrove-mcp — StatusGrove MCP server (stdio)",
         "",
-        "Usage: npx -y @statusgrove/mcp-server",
+        "Usage: npx -y statusgrove-mcp",
         "",
         "Environment:",
         "  STATUSGROVE_STATUS_PAGE             Default status page slug or URL (optional)",

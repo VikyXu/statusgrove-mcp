@@ -3,11 +3,11 @@
   "name": "io.github.vikyxu/statusgrove-mcp",
   "description": "Read StatusGrove public status pages, check StatusGrove service health, and check URL uptime, latency, redirects and TLS from MCP clients.",
   "version": "0.1.0",
-  "websiteUrl": "https://statusgrove.com",
+  "websiteUrl": "https://statusgrove.com?source=statusgrove_mcp",
   "packages": [
     {
       "registryType": "npm",
-      "identifier": "@statusgrove/mcp-server",
+      "identifier": "statusgrove-mcp",
       "version": "0.1.0",
       "transport": {
         "type": "stdio"
@@ -25,5 +25,9 @@
         }
       ]
     }
-  ]
+  ],
+  "repository": {
+    "url": "https://github.com/VikyXu/statusgrove-mcp",
+    "source": "github"
+  }
 }

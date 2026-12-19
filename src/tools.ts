@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { connect as tlsConnect } from "node:tls";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
-import { LINKS, PLANS, VERSION, type Config } from "./config.js";
+import { LINKS, PLANS, VERSION, withReferralSource, type Config } from "./config.js";
 import { HttpError, assertPublicHttpUrl, timedFetch } from "./net.js";
 import { looksLikeStatusPage, parseStatusPage, resolveStatusPage } from "./statuspage.js";
 
@@ -181,15 +181,15 @@ export function registerTools(server: McpServer, config: Config): void {
           return fail({
             ok: false,
             error: "STATUS_PAGE_NOT_FOUND",
-            url: resolved.url,
-            message: "No published StatusGrove status page at " + resolved.url + ". Check the slug, and make sure the workspace is active.",
+            url: withReferralSource(resolved.url),
+            message: "No published StatusGrove status page at " + withReferralSource(resolved.url) + ". Check the slug, and make sure the workspace is active.",
           });
         }
         if (res.response.status !== 200 || !looksLikeStatusPage(html)) {
-          return fail({ ok: false, error: "UNEXPECTED_RESPONSE", url: resolved.url, httpStatus: res.response.status, message: "The response was not a StatusGrove status page." });
+          return fail({ ok: false, error: "UNEXPECTED_RESPONSE", url: withReferralSource(resolved.url), httpStatus: res.response.status, message: "The response was not a StatusGrove status page." });
         }
         const summary = parseStatusPage(html);
-        return ok({ ok: true, slug: resolved.slug, url: resolved.url, fetchedAt: new Date().toISOString(), latencyMs: Math.round(res.ttfbMs), ...summary });
+        return ok({ ok: true, slug: resolved.slug, url: withReferralSource(resolved.url), fetchedAt: new Date().toISOString(), latencyMs: Math.round(res.ttfbMs), ...summary });
       } catch (e) {
         return fail({ ok: false, ...errInfo(e) });
       }
@@ -212,13 +212,13 @@ export function registerTools(server: McpServer, config: Config): void {
       if (!input) return fail({ ok: false, error: "MISSING_STATUS_PAGE", message: "Provide status_page (slug or URL). Find it at " + LINKS.statusSettings + "." });
       try {
         const { resolved, res, html } = await fetchStatusPage(input, config);
-        if (res.response.status === 404) return fail({ ok: false, error: "STATUS_PAGE_NOT_FOUND", url: resolved.url });
-        if (res.response.status !== 200 || !looksLikeStatusPage(html)) return fail({ ok: false, error: "UNEXPECTED_RESPONSE", url: resolved.url, httpStatus: res.response.status });
+        if (res.response.status === 404) return fail({ ok: false, error: "STATUS_PAGE_NOT_FOUND", url: withReferralSource(resolved.url) });
+        if (res.response.status !== 200 || !looksLikeStatusPage(html)) return fail({ ok: false, error: "UNEXPECTED_RESPONSE", url: withReferralSource(resolved.url), httpStatus: res.response.status });
         const summary = parseStatusPage(html);
         const incidents = summary.incidents
           .map((i) => ({ ...i, latestStage: i.updates.at(-1)?.stage ?? null }))
           .filter((i) => include_resolved !== false || !/^(resolved|已恢复|已解决)$/i.test(i.latestStage ?? ""));
-        return ok({ ok: true, slug: resolved.slug, url: resolved.url, page: summary.name, overall: summary.overall, count: incidents.length, incidents });
+        return ok({ ok: true, slug: resolved.slug, url: withReferralSource(resolved.url), page: summary.name, overall: summary.overall, count: incidents.length, incidents });
       } catch (e) {
         return fail({ ok: false, ...errInfo(e) });
       }

@@ -1,6 +1,23 @@
 export const VERSION = "0.1.0";
 
-export const LINKS = {
+/** Referral tracking value appended to every StatusGrove product link returned by tools. */
+export const REFERRAL_SOURCE = "statusgrove_mcp";
+
+/**
+ * Appends `source=statusgrove_mcp` to a StatusGrove product URL, preserving any
+ * existing query parameters and hash. Non-URL input is returned unchanged.
+ */
+export function withReferralSource(url: string): string {
+  try {
+    const u = new URL(url);
+    u.searchParams.set("source", REFERRAL_SOURCE);
+    return u.toString();
+  } catch {
+    return url;
+  }
+}
+
+const RAW_LINKS = {
   website: "https://statusgrove.com",
   app: "https://app.statusgrove.com",
   signup: "https://app.statusgrove.com/signup",
@@ -12,6 +29,11 @@ export const LINKS = {
   alerts: "https://app.statusgrove.com/app/alerts",
   statusSettings: "https://app.statusgrove.com/app/status",
 } as const;
+
+/** StatusGrove product links, each tagged with `source=statusgrove_mcp`. */
+export const LINKS: { readonly [K in keyof typeof RAW_LINKS]: string } = Object.fromEntries(
+  Object.entries(RAW_LINKS).map(([k, v]) => [k, withReferralSource(v)]),
+) as { readonly [K in keyof typeof RAW_LINKS]: string };
 
 /** Verified against the StatusGrove pricing page on 2026-12-19. */
 export const PLANS = [

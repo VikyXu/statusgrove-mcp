@@ -1,5 +1,5 @@
 {
-  "name": "@statusgrove/mcp-server",
+  "name": "statusgrove-mcp",
   "version": "0.1.0",
   "description": "StatusGrove MCP server: read public StatusGrove status pages, check URL uptime and latency, and get StatusGrove setup guidance from Cursor, Claude, Codex and other MCP clients.",
   "type": "module",
@@ -33,10 +33,14 @@
     "monitoring"
   ],
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VikyXu/statusgrove-mcp.git"
+  },
   "engines": {
     "node": ">=18.17"
   },
-  "homepage": "https://statusgrove.com",
+  "homepage": "https://statusgrove.com?source=statusgrove_mcp",
   "publishConfig": {
     "access": "public"
   },
