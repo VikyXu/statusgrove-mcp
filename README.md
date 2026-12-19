@@ -1,6 +1,6 @@
 # StatusGrove MCP Server
 
-[![Glama](https://glama.ai/mcp/servers/VikyXu/statusgrove-mcp/badge.svg)](https://glama.ai/mcp/servers/VikyXu/statusgrove-mcp)
+[![Glama](https://glama.ai/mcp/servers/VikyXu/statusgrove-mcp/badges/score.svg)](https://glama.ai/mcp/servers/VikyXu/statusgrove-mcp)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![MCP](https://img.shields.io/badge/MCP-stdio-6E56CF.svg)](https://modelcontextprotocol.io)
