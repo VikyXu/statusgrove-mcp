@@ -1,5 +1,6 @@
 {
   "name": "statusgrove-mcp",
+  "mcpName": "io.github.VikyXu/statusgrove-mcp",
   "version": "0.1.0",
   "description": "StatusGrove MCP server: read public StatusGrove status pages, check URL uptime and latency, and get StatusGrove setup guidance from Cursor, Claude, Codex and other MCP clients.",
   "type": "module",

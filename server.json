@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
-  "name": "io.github.vikyxu/statusgrove-mcp",
+  "name": "io.github.VikyXu/statusgrove-mcp",
   "description": "Read StatusGrove public status pages, check StatusGrove service health, and check URL uptime, latency, redirects and TLS from MCP clients.",
   "version": "0.1.0",
   "websiteUrl": "https://statusgrove.com?source=statusgrove_mcp",

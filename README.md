@@ -1,5 +1,7 @@
 # StatusGrove MCP Server
 
+[![Glama](https://glama.ai/mcp/servers/VikyXu/statusgrove-mcp/badge.svg)](https://glama.ai/mcp/servers/VikyXu/statusgrove-mcp)
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![MCP](https://img.shields.io/badge/MCP-stdio-6E56CF.svg)](https://modelcontextprotocol.io)
 
@@ -60,7 +62,7 @@ args = ["-y", "statusgrove-mcp"]
 1. "Is https://example.com up right now? How fast does it respond and when does its HTTPS certificate expire?"
 2. "Check whether https://makeaisong.ai redirects from http to https, and show me the redirect chain."
 3. "Is the StatusGrove service itself healthy right now?"
-4. "Read the StatusGrove status page `demo` and tell me if any component is down or degraded."
+4. "Read the StatusGrove status page `<your-status-slug>` and tell me if any component is down or degraded."
 5. "How do I set up StatusGrove uptime monitoring with email alerts and a public status page, and what does it cost?"
 
 Optional: set `STATUSGROVE_STATUS_PAGE` to your own status page slug so status page questions work without naming the page (see [Environment variables](#environment-variables)).
