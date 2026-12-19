@@ -1,0 +1,108 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "StatusGrove Public API",
+    "version": "0.1.0",
+    "description": "Public, unauthenticated StatusGrove endpoints. StatusGrove does not currently offer a management API or API keys; /api/v1 does not exist. Public status pages are server-rendered HTML.",
+    "license": {
+      "name": "MIT"
+    },
+    "contact": {
+      "url": "https://statusgrove.com"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://app.statusgrove.com",
+      "description": "StatusGrove app host"
+    },
+    {
+      "url": "https://statusgrove.com",
+      "description": "StatusGrove marketing host (serves the same routes)"
+    }
+  ],
+  "paths": {
+    "/api/health": {
+      "get": {
+        "operationId": "getStatusGroveHealth",
+        "summary": "StatusGrove service health",
+        "responses": {
+          "200": {
+            "description": "Service is responding",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                },
+                "example": {
+                  "ok": true,
+                  "service": "statusgrove"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/s/{slug}": {
+      "get": {
+        "operationId": "getPublicStatusPage",
+        "summary": "Public status page (HTML)",
+        "description": "Returns the server-rendered public status page for a published workspace: overall status banner, components with current status and 30-day uptime, and the incident timeline. Returns 404 HTML if the slug does not exist or the page is not published.",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+            },
+            "description": "Workspace status page slug"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Status page HTML",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No published status page for this slug",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Health": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "service": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ok",
+          "service"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "name": "@statusgrove/mcp-server",
+  "version": "0.1.0",
+  "description": "StatusGrove MCP server: read public StatusGrove status pages, check URL uptime and latency, and get StatusGrove setup guidance from Cursor, Claude, Codex and other MCP clients.",
+  "type": "module",
+  "bin": {
+    "statusgrove-mcp": "./dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "files": [
+    "dist",
+    "openapi.json",
+    "README.md",
+    "LICENSE",
+    "server.json"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && chmod +x dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "smoke": "npm run build && node scripts/smoke.mjs",
+    "start": "node dist/index.js",
+    "prepack": "npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "statusgrove",
+    "uptime",
+    "uptime-monitoring",
+    "status-page",
+    "incidents",
+    "monitoring"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.17"
+  },
+  "homepage": "https://statusgrove.com",
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.6.7"
+  }
+}
