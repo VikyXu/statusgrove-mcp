@@ -55,7 +55,7 @@ command = "npx"
 args = ["-y", "statusgrove-mcp"]
 ```
 
-> **Before the npm package is published**, `npx -y statusgrove-mcp` will not work yet. Build from source (`npm install && npm run build`) and replace `"command": "npx", "args": ["-y", "statusgrove-mcp"]` with `"command": "node", "args": ["/absolute/path/to/statusgrove-mcp/dist/index.js"]` (Claude Code: `claude mcp add statusgrove -- node /absolute/path/to/statusgrove-mcp/dist/index.js`).
+> **Published on npm & the Official MCP Registry:** `statusgrove-mcp` is live on npm — run directly with `npx -y statusgrove-mcp@latest` (or `npx -y statusgrove-mcp`). To run from a local checkout instead, build from source (`npm install && npm run build`) and point your client to `node /absolute/path/to/statusgrove-mcp/dist/index.js`.
 
 ### 5 things to ask right away
 
