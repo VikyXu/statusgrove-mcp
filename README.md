@@ -1,5 +1,7 @@
 # StatusGrove MCP Server
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-vikyxu-statusgrove-mcp-adc3e8a9/badge.svg)](https://www.tensorblock.co/mcp/servers/github-vikyxu-statusgrove-mcp-adc3e8a9)
+
 [![Glama](https://glama.ai/mcp/servers/VikyXu/statusgrove-mcp/badges/score.svg)](https://glama.ai/mcp/servers/VikyXu/statusgrove-mcp)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
