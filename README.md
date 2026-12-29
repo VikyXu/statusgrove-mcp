@@ -75,7 +75,7 @@ Optional: set `STATUSGROVE_STATUS_PAGE` to your own status page slug so status p
 
 ---
 
-Use [StatusGrove](https://statusgrove.com?source=statusgrove_mcp) from AI agents and MCP clients such as Cursor, Claude Desktop, Claude Code and Codex.
+Use [StatusGrove](https://statusgrove.com/?utm_source=mcp_github_en&utm_medium=github) from AI agents and MCP clients such as Cursor, Claude Desktop, Claude Code and Codex.
 
 **StatusGrove** is hosted uptime monitoring with email alerts, incident updates and a public status page, powered by open-source Uptime Kuma. This server lets an agent:
 
@@ -142,7 +142,7 @@ Verified against the StatusGrove source (commit `7081a67`) and the live hosts on
 | `POST /api/alerts/ingest/<token>` | Internal callback used by the monitoring engine. Not a user API. |
 | `/api/v1/*` | **Does not exist** (returns 404). |
 
-StatusGrove currently has **no public management API and no workspace API keys**. Monitors, incidents and status page settings are managed in the signed-in console at [app.statusgrove.com/app](https://app.statusgrove.com/app?source=statusgrove_mcp). This server therefore does **not** ship `list_monitors`, `create_monitor`, `update_monitor`, `pause_monitor`, `delete_monitor`, `list_incidents`, `create_incident` or `update_incident`, and never calls invented endpoints.
+StatusGrove currently has **no public management API and no workspace API keys**. Monitors, incidents and status page settings are managed in the signed-in console at [app.statusgrove.com/app](https://app.statusgrove.com/app?utm_source=mcp_github_en&utm_medium=github). This server therefore does **not** ship `list_monitors`, `create_monitor`, `update_monitor`, `pause_monitor`, `delete_monitor`, `list_incidents`, `create_incident` or `update_incident`, and never calls invented endpoints.
 
 **Roadmap:** workspace API key CRUD tools (list/create/update/pause/delete monitors, list/create/update incidents) are planned for the StatusGrove `/api/v1` API and will be added to this server once that API is live.
 
@@ -158,7 +158,7 @@ StatusGrove currently has **no public management API and no workspace API keys**
 | Starter | $9 / month | 20 | from every 60 seconds |
 | Pro | $19 / month | 50 | from every 30 seconds |
 
-There is no long-term free plan. Start the trial at [app.statusgrove.com/signup](https://app.statusgrove.com/signup?source=statusgrove_mcp) and compare plans at [statusgrove.com/pricing](https://statusgrove.com/pricing?source=statusgrove_mcp).
+There is no long-term free plan. Start the trial at [app.statusgrove.com/signup](https://app.statusgrove.com/signup?utm_source=mcp_github_en&utm_medium=github) and compare plans at [statusgrove.com/pricing](https://statusgrove.com/pricing?utm_source=mcp_github_en&utm_medium=github).
 
 
 ## 中文快速开始
