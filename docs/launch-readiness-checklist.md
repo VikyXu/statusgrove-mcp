@@ -37,10 +37,10 @@ The MCP check runs on your machine. Latency depends on its location and network.
 
 A manual check is useful before a release. It cannot warn you while your laptop is asleep or when your product fails at night. If your site has paying customers or client commitments, use a separate always-running monitor and name an incident contact.
 
-The [hosted StatusGrove service](https://statusgrove.com/?source=statusgrove_mcp&utm_source=github&utm_medium=docs&utm_campaign=launch_checklist) offers a 7-day trial with three monitors, an included public status page, and checks no faster than every five minutes. Current paid plans begin at US$9/month for 20 monitors with checks from every 60 seconds. Email alerts are supported; SMS and custom status-page domains are not included. There is no permanent free hosted plan.
+The [hosted StatusGrove service](https://statusgrove.com/?utm_source=mcp_github_launch&utm_medium=docs&utm_campaign=launch_checklist) offers a 7-day trial with three monitors, an included public status page, and checks no faster than every five minutes. Current paid plans begin at US$9/month for 20 monitors with checks from every 60 seconds. Email alerts are supported; SMS and custom status-page domains are not included. There is no permanent free hosted plan.
 
-- [Configure a first monitor](https://statusgrove.com/guides/first-monitor?source=statusgrove_mcp&utm_source=github&utm_medium=docs&utm_campaign=launch_checklist)
-- [Read the current plans and trial conditions](https://statusgrove.com/pricing?source=statusgrove_mcp&utm_source=github&utm_medium=docs&utm_campaign=launch_checklist)
+- [Configure a first monitor](https://statusgrove.com/guides/first-monitor?utm_source=mcp_github_launch&utm_medium=docs&utm_campaign=launch_checklist)
+- [Read the current plans and trial conditions](https://statusgrove.com/pricing?utm_source=mcp_github_launch&utm_medium=docs&utm_campaign=launch_checklist)
 
 The free MCP server does not create or manage hosted monitors. Use the signed-in web console for configuration.
 
