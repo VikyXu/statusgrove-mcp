@@ -64,10 +64,12 @@ args = ["-y", "statusgrove-mcp"]
 ### 5 things to ask right away
 
 1. "Is https://example.com up right now? How fast does it respond and when does its HTTPS certificate expire?"
-2. "Check whether https://makeaisong.ai redirects from http to https, and show me the redirect chain."
+2. "Check whether http://example.com redirects to HTTPS, and show the redirect chain."
 3. "Is the StatusGrove service itself healthy right now?"
 4. "Read the StatusGrove status page `<your-status-slug>` and tell me if any component is down or degraded."
 5. "How do I set up StatusGrove uptime monitoring with email alerts and a public status page, and what does it cost?"
+
+**Launching or deploying a small SaaS?** Use the [launch-day uptime checklist](docs/launch-readiness-checklist.md) to turn a one-off check into a simple release and incident routine.
 
 Optional: set `STATUSGROVE_STATUS_PAGE` to your own status page slug so status page questions work without naming the page (see [Environment variables](#environment-variables)).
 
