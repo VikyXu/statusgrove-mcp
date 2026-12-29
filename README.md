@@ -5,6 +5,10 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![MCP](https://img.shields.io/badge/MCP-stdio-6E56CF.svg)](https://modelcontextprotocol.io)
 
+
+**Quick start / 快速开始 / 日本語 / 한국어:** [中文](#中文快速开始) · [日本語](#日本語クイックスタート) · [한국어](#한국어-빠른-시작)
+
+
 ## ⚡ 10-second Quick Start
 
 **No API key, no sign-up.** Requires Node.js 18.17 or newer. Paste one config, restart the client, and ask.
@@ -153,6 +157,38 @@ StatusGrove currently has **no public management API and no workspace API keys**
 | Pro | $19 / month | 50 | from every 30 seconds |
 
 There is no long-term free plan. Start the trial at [app.statusgrove.com/signup](https://app.statusgrove.com/signup?source=statusgrove_mcp) and compare plans at [statusgrove.com/pricing](https://statusgrove.com/pricing?source=statusgrove_mcp).
+
+
+## 中文快速开始
+
+StatusGrove MCP 是本地运行的开源开发者工具，可在 AI 助手中检查 HTTP 状态、响应延迟、重定向及 TLS 证书有效期。无需注册或 API Key；本地单次检查免费。
+
+1. 安装 Node.js 18.17 或更高版本。
+2. 在 Cursor、Claude Desktop、Claude Code 或 Codex 中按上方 Quick Start 配置 `npx -y statusgrove-mcp`。
+3. 试着问：“检查 https://example.com 是否在线，并告诉我 HTTPS 证书什么时候到期。”
+
+如果需要后台持续监控、邮件故障告警或一个公开的状态页，可在 [StatusGrove](https://statusgrove.com/?source=statusgrove_mcp&utm_medium=github&utm_campaign=localized_quickstart_zh) 试用托管服务。该服务提供 **7 天试用，之后从 $9/月起**，没有永久免费监控套餐。MCP 当前仅支持只读工具，不支持通过 AI 创建、修改或删除监控。
+
+## 日本語クイックスタート
+
+StatusGrove MCP は、AI アシスタントから URL の HTTP ステータス、応答時間、リダイレクト、TLS 証明書の有効期限を調べるためのローカル実行型オープンソースツールです。単発チェックは無料で、アカウント登録や API キーは不要です。
+
+1. Node.js 18.17 以上を用意します。
+2. 上記の Quick Start に従って Cursor、Claude Desktop、Claude Code または Codex に `npx -y statusgrove-mcp` を設定します。
+3. 「https://example.com は稼働していますか？ TLS 証明書の有効期限も教えてください」と質問してみてください。
+
+継続的な外形監視、障害時のメール通知、公開ステータスページが必要な場合は、[StatusGrove のホスティングサービス](https://statusgrove.com/?source=statusgrove_mcp&utm_medium=github&utm_campaign=localized_quickstart_ja) をお試しください。7 日間の試用後は月額 9 米ドルから利用できます。恒久無料プランはありません。現在の MCP は読み取り専用で、監視対象の作成・変更・削除には対応していません。
+
+## 한국어 빠른 시작
+
+StatusGrove MCP는 AI 도구에서 URL의 HTTP 상태 코드, 응답 지연 시간, 리디렉션, TLS 인증서 만료일을 확인할 수 있는 로컬 실행형 오픈 소스 도구입니다. 일회성 점검은 무료이며 회원 가입이나 API 키가 필요하지 않습니다.
+
+1. Node.js 18.17 이상을 준비합니다.
+2. 위 Quick Start에 따라 Cursor, Claude Desktop, Claude Code 또는 Codex에 `npx -y statusgrove-mcp`를 설정합니다.
+3. “https://example.com이 정상 작동하나요? TLS 인증서 만료일도 알려 주세요.”라고 질문하세요.
+
+백그라운드 지속 모니터링, 장애 발생 시 이메일 알림, 공개 상태 페이지가 필요하면 [StatusGrove 호스팅 서비스](https://statusgrove.com/?source=statusgrove_mcp&utm_medium=github&utm_campaign=localized_quickstart_ko)를 이용해 보세요. 7일 체험 후 월 9달러부터이며, 영구 무료 요금제는 없습니다. 현재 MCP는 읽기 전용으로 모니터 생성·수정·삭제 기능은 지원하지 않습니다.
+
 
 ## Development
 
