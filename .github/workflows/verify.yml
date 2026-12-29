@@ -1,0 +1,31 @@
+name: Verify MCP and public routes
+on:
+  push:
+    branches: [growth/localized-quickstart-qa]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run typecheck
+      - run: npm test
+      - name: Check public StatusGrove routes
+        run: |
+          set -e
+          for url in https://statusgrove.com/ https://statusgrove.com/pricing https://app.statusgrove.com/signup https://app.statusgrove.com/api/health; do
+            printf '%s ' "$url"
+            curl --fail --silent --show-error --location --max-time 20 --output /dev/null --write-out '%{http_code}\n' "$url"
+          done
+      - name: MCP live smoke test
+        run: npm run smoke
