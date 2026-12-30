@@ -187,7 +187,7 @@ StatusGrove MCP는 AI 도구에서 URL의 HTTP 상태 코드, 응답 지연 시�
 
 1. Node.js 18.17 이상을 준비합니다.
 2. 위 Quick Start에 따라 Cursor, Claude Desktop, Claude Code 또는 Codex에 `npx -y statusgrove-mcp`를 설정합니다.
-3. “https://example.com이 정상 작동하나요? TLS 인증서 만료일도 알려 주세요.”라고 질문하세요.
+3. “다음 URL의 응답 상태와 TLS 인증서 만료일을 알려 주세요: [https://example.com](https://example.com)”라고 질문하세요.
 
 백그라운드 지속 모니터링, 장애 발생 시 이메일 알림, 공개 상태 페이지가 필요하면 [StatusGrove 호스팅 서비스](https://statusgrove.com/?utm_source=mcp_github_ko&utm_medium=github&utm_campaign=localized_quickstart_ko)를 이용해 보세요. 7일 체험 후 월 9달러부터이며, 영구 무료 요금제는 없습니다. 현재 MCP는 읽기 전용으로 모니터 생성·수정·삭제 기능은 지원하지 않습니다.
 
