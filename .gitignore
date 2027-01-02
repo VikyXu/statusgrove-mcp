@@ -7,3 +7,15 @@ dist/
 coverage/
 .DS_Store
 smoke-*.txt
+
+# Signing keys & service account credentials
+*.jks
+*.keystore
+*.p8
+*.p12
+*.pem
+*service-account*.json
+
+# Environment files
+.env*
+!.env.example
